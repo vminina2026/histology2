@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register — FMGE Prep: Histology & Embryology</title>
+<style>
+  :root{
+    --dark:#0B3D3A; --dark2:#0f4d49; --teal:#0D9488; --teal-d:#0f766e; --mint:#5EEAD4;
+    --ink:#16302C; --body:#43554f; --mut:#6b7d78; --line:#e2e8f0; --field:#f4faf8; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:radial-gradient(1100px 700px at 78% -8%,#12615b 0%,#0B3D3A 55%);
+    -webkit-font-smoothing:antialiased;padding:24px;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:980px;background:var(--white);border-radius:22px;overflow:hidden;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.55);display:grid;grid-template-columns:1fr 1fr}
+  /* left pitch */
+  .pitch{background:linear-gradient(160deg,#0B3D3A,#0f4d49);color:#eaf4f1;padding:40px 34px}
+  .badge{display:inline-block;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:2.5px;color:#04211e;background:var(--mint);padding:7px 11px;border-radius:7px}
+  .pitch h1{font-size:30px;line-height:1.15;margin:18px 0 6px}
+  .pitch h1 span{color:var(--mint)}
+  .pitch p{color:#bfe0d9;font-size:15px;line-height:1.55;margin:0 0 22px}
+  .feat{display:flex;gap:11px;align-items:flex-start;margin:12px 0;font-size:14px;color:#e7f3f0}
+  .feat .dot{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:rgba(94,234,212,.15);
+    color:var(--mint);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .foot{margin-top:26px;font-size:12px;color:#7fb3ac}
+  /* right form */
+  .form{padding:40px 34px}
+  .form h2{margin:0 0 4px;font-size:22px}
+  .form .sub{color:var(--mut);font-size:14px;margin:0 0 22px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--body);margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=tel]{width:100%;padding:13px 14px;font-size:15px;
+    border:1px solid var(--line);border-radius:11px;background:var(--field);color:var(--ink);outline:none;transition:.15s}
+  input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.15);background:#fff}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .consent{display:flex;gap:9px;align-items:flex-start;margin:18px 0 6px;font-size:12.5px;color:var(--mut)}
+  .consent input{margin-top:2px;accent-color:var(--teal);width:16px;height:16px;flex:0 0 auto}
+  button{width:100%;margin-top:18px;padding:14px;font-size:16px;font-weight:700;color:#04211e;
+    background:var(--mint);border:0;border-radius:12px;cursor:pointer;transition:.15s}
+  button:hover:not(:disabled){background:#7bf0da}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  .err{color:#c0392b;font-size:12.5px;margin-top:6px;min-height:0}
+  .note{font-size:11.5px;color:var(--mut);text-align:center;margin-top:14px}
+  /* success */
+  .done{display:none;text-align:center;padding:20px 6px}
+  .done .check{width:64px;height:64px;border-radius:50%;background:rgba(13,148,136,.12);color:var(--teal);
+    display:grid;place-items:center;font-size:34px;margin:6px auto 16px}
+  .done h2{font-size:22px;margin:0 0 8px}
+  .done p{color:var(--body);font-size:15px;line-height:1.55;margin:0 auto;max-width:320px}
+  .again{display:inline-block;margin-top:18px;color:var(--teal);font-weight:600;font-size:13.5px;cursor:pointer;background:none;border:0;width:auto}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr;border-radius:18px}.pitch{padding:30px 24px}.form{padding:30px 24px}.pitch h1{font-size:26px}}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- LEFT: course pitch -->
+    <section class="pitch">
+      <span class="badge">FMGE · HISTOLOGY & EMBRYOLOGY</span>
+      <h1>Prepare for the <span>FMGE</span> — fully online</h1>
+      <p>Systematize and memorize everything you need for Histology &amp; Embryology, fast, with AI-powered study tools.</p>
+      <div class="feat"><span class="dot">🔬</span><span>Virtual microscope with 38 real slides</span></div>
+      <div class="feat"><span class="dot">🃏</span><span>Clickable mnemonic flashcards</span></div>
+      <div class="feat"><span class="dot">📖</span><span>HighYield lessons — real slides + schematics</span></div>
+      <div class="feat"><span class="dot">✅</span><span>200-question FMGE practice bank</span></div>
+      <div class="foot">Study anywhere, on phone or laptop.</div>
+    </section>
+
+    <!-- RIGHT: registration form -->
+    <section class="form">
+      <div id="formView">
+        <h2>Register your place</h2>
+        <p class="sub">Leave your details and we'll get in touch with the next steps.</p>
+        <form id="regForm" novalidate>
+          <!-- honeypot (anti-spam): must stay empty -->
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+
+          <label class="consent"><input id="consent" type="checkbox" required>
+            <span>I agree to be contacted about this course.</span></label>
+
+          <div class="err" id="err"></div>
+          <button id="submitBtn" type="submit">Register now</button>
+          <p class="note">Your details are stored securely and used only to contact you about the course.</p>
+        </form>
+      </div>
+
+      <div class="done" id="doneView">
+        <div class="check">✓</div>
+        <h2>Thank you — you're registered!</h2>
+        <p>We've received your details and will contact you shortly with the next steps for the FMGE Histology &amp; Embryology course.</p>
+        <button class="again" id="againBtn" type="button">Register another person</button>
+      </div>
+    </section>
+  </main>
+
+<script>
+  /* ============================================================
+     1) Create a Google Sheet, then Extensions ▸ Apps Script,
+        paste Code.gs, and Deploy ▸ New deployment ▸ Web app
+        (Execute as: Me · Who has access: Anyone).
+     2) Copy the Web app URL and paste it below.
+     ============================================================ */
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx775ekiULhVsnvFubqewc_rvyOTVGh4G90pj5jj_GsS6mIa41Ut1MhZ7YKGqFUb4V1/exec";
+
+  const form=document.getElementById('regForm');
+  const btn=document.getElementById('submitBtn');
+  const errEl=document.getElementById('err');
+
+  function showError(m){errEl.textContent=m;}
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+  function validPhone(v){return /^[+()\-\s0-9]{7,20}$/.test(v);}
+
+  function showSuccess(){
+    document.getElementById('formView').style.display='none';
+    document.getElementById('doneView').style.display='block';
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    showError('');
+    if(form.company.value){return;}                 // honeypot
+    const name=form.name.value.trim(), email=form.email.value.trim(), phone=form.phone.value.trim();
+    if(!name){return showError('Please enter your name.');}
+    if(!validEmail(email)){return showError('Please enter a valid email address.');}
+    if(!validPhone(phone)){return showError('Please enter a valid phone number.');}
+    if(!document.getElementById('consent').checked){return showError('Please tick the consent box to continue.');}
+    if(SCRIPT_URL.indexOf('http')!==0){
+      return showError('Setup needed: add your Apps Script Web app URL (ending in /exec) in SCRIPT_URL.');
+    }
+
+    btn.disabled=true; const label=btn.textContent; btn.textContent='Registering…';
+    const body=new URLSearchParams({name:name,email:email,phone:phone,
+      source:location.href, ts:new Date().toISOString()});
+
+    let done=false;
+    const finish=function(){ if(done)return; done=true; showSuccess(); };
+    // The request is sent to Apps Script (no-cors => we can't read the reply, but the row IS written).
+    // Show success as soon as the request is dispatched, and — as a safety net — after 5s max,
+    // so the form can NEVER hang on "Registering…".
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body})
+      .then(finish)
+      .catch(function(){
+        if(done)return; done=true;
+        showError('Could not reach the server. Check that SCRIPT_URL ends in /exec and the deployment access is “Anyone”.');
+        btn.disabled=false; btn.textContent=label;
+      });
+    setTimeout(finish,5000);
+  });
+
+  document.getElementById('againBtn').addEventListener('click',function(){
+    form.reset(); btn.disabled=false; btn.textContent='Register now';
+    document.getElementById('doneView').style.display='none';
+    document.getElementById('formView').style.display='block';
+  });
+</script>
+</body>
+</html>
